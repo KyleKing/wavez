@@ -27,13 +27,9 @@ func (m Model) renderHelp() string {
 	body = append(body, "", "this screen:")
 	body = append(body, hintLines(hints, m.width-boxPad)...)
 
-	// A screen that grows more hints than the columns can fold is cut here
-	// rather than rendered off the bottom, taking the frame's rules with it.
-	if fits := max(m.height-frameBorderRows, 0); len(body) > fits {
-		body = body[:fits]
-	}
+	body = clipBody(body, m.height-frameBorderRows, m.th)
 
-	return frame(m.width, "help", body, "[esc]"+labelBack, m.th)
+	return frame(m.width, "help", body, "[esc]"+labelBack+" [q]close", m.th)
 }
 
 // hintLines lays hints out in aligned columns: however many copies of the

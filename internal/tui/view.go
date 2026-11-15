@@ -21,21 +21,17 @@ func (m Model) render() string {
 	if m.width < minWidth || m.height < minHeight {
 		return tooSmall(m.width, m.height)
 	}
-	if m.help {
-		return m.renderHelp()
-	}
-	if m.goal {
-		return m.renderGoal()
-	}
-	if m.palette.open {
-		return m.renderPalette()
-	}
-	if m.restore.open {
-		return m.renderRestore()
-	}
-
-	if m.composing() {
-		return m.renderCompose()
+	switch {
+	case m.help:
+		return m.overlay(Model.renderHelp, overlayMaxW, m.height)
+	case m.goal:
+		return m.overlay(Model.renderGoal, overlayMaxW, m.height)
+	case m.palette.open:
+		return m.overlay(Model.renderPalette, paletteMaxW, paletteMaxH)
+	case m.restore.open:
+		return m.overlay(Model.renderRestore, overlayMaxW, m.height)
+	case m.composing():
+		return m.overlay(Model.renderCompose, m.width, m.height)
 	}
 
 	out := m.renderScreen()

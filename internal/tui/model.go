@@ -256,7 +256,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.models.edit.SetWidth(modelValueWidth - inputCursorCell)
 		m.home.filterInput.SetWidth(fitInput(msg.Width, false))
 		m.thread.search.input.SetWidth(fitInput(msg.Width, false))
-		m.palette.input.SetWidth(fitInput(msg.Width, false))
+		m.palette.input.SetWidth(fitInput(overlayWidth(msg.Width, paletteMaxW), false))
 		m.form.prompt.SetWidth(fitInput(msg.Width, true))
 		m.form.cycle.SetWidth(fitInput(msg.Width, true) - len(cycleLabel) + promptWidth)
 

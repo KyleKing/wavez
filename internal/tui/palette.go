@@ -174,15 +174,26 @@ func (m Model) runPaletteVerb(verb string) (Model, tea.Cmd) {
 	return m, nil
 }
 
+// paletteChrome is the input row and the blank line above the entries, and
+// paletteKindWidth the kind column an entry's label sits beside.
+const (
+	paletteChrome    = 2
+	paletteKindWidth = 11
+)
+
 func (m Model) renderPalette() string {
 	entries := m.paletteEntries()
 
 	var body []string
 	body = append(body, ": "+m.palette.input.View(), "")
 
-	for i, e := range entries {
-		line := fmt.Sprintf("%-10s %s", e.kind, e.label)
-		if i == min(m.palette.cursor, max(len(entries)-1, 0)) {
+	cursor := min(m.palette.cursor, max(len(entries)-1, 0))
+	budget := max(m.height-frameBorderRows-paletteChrome, 1)
+
+	for _, i := range scrolledWindow(len(entries), cursor, 0, budget) {
+		e := entries[i]
+		line := fmt.Sprintf("%-10s %s", e.kind, truncate(e.label, m.width-boxPad-paletteKindWidth))
+		if i == cursor {
 			body = append(body, m.th.accent.Render("> "+line))
 		} else {
 			body = append(body, m.th.fgDefault.Render("  "+line))

@@ -216,5 +216,5 @@ func (m Model) renderRestore() string {
 
 	footer := footerHints(hints, inner)
 
-	return frame(m.width, "undo", body, footer, m.th)
+	return frame(m.width, "undo", clipBody(body, m.height-frameBorderRows, m.th), footer, m.th)
 }

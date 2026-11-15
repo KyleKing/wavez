@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"fmt"
 	"strings"
 
 	"charm.land/lipgloss/v2"
@@ -63,6 +64,20 @@ func rule(left, right rune, label string, width int) string {
 	b.WriteRune(right)
 
 	return b.String()
+}
+
+// clipBody keeps body inside the fits rows a frame's border leaves it,
+// saying how many lines it cut so a clipped modal never reads as complete.
+func clipBody(body []string, fits int, th theme) []string {
+	fits = max(fits, 1)
+	if len(body) <= fits {
+		return body
+	}
+
+	out := make([]string, 0, fits)
+	out = append(out, body[:fits-1]...)
+
+	return append(out, th.fgMuted.Render(fmt.Sprintf("… %d more lines, enlarge the terminal", len(body)-fits+1)))
 }
 
 // scrolledWindow is the run of row indexes a list can show: budget of them at

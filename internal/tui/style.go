@@ -10,14 +10,17 @@ import (
 // never referenced directly by hex value outside this file, so a NO_COLOR
 // theme (every slot empty) degrades every view uniformly.
 type theme struct {
-	fgDefault   lipgloss.Style
-	fgMuted     lipgloss.Style
-	fgEmphasis  lipgloss.Style
-	accent      lipgloss.Style
-	statusOK    lipgloss.Style
-	statusWarn  lipgloss.Style
-	statusErr   lipgloss.Style
-	statusInfo  lipgloss.Style
+	fgDefault  lipgloss.Style
+	fgMuted    lipgloss.Style
+	fgEmphasis lipgloss.Style
+	accent     lipgloss.Style
+	statusOK   lipgloss.Style
+	statusWarn lipgloss.Style
+	statusErr  lipgloss.Style
+	statusInfo lipgloss.Style
+	// dim is what the screen under a modal is drawn in. It is the faint
+	// attribute rather than a color so it holds under NO_COLOR.
+	dim         lipgloss.Style
 	borderDim   lipgloss.Style
 	borderFocus lipgloss.Style
 	// searchHit is reverse video rather than a color so a search stays
@@ -45,6 +48,7 @@ func newTheme(noColor bool) theme {
 			statusWarn:  lipgloss.NewStyle().Bold(true),
 			statusErr:   lipgloss.NewStyle().Bold(true),
 			statusInfo:  lipgloss.NewStyle(),
+			dim:         lipgloss.NewStyle().Faint(true),
 			borderDim:   lipgloss.NewStyle().Faint(true),
 			borderFocus: lipgloss.NewStyle().Bold(true),
 			searchHit:   lipgloss.NewStyle().Reverse(true),
@@ -62,6 +66,7 @@ func newTheme(noColor bool) theme {
 		statusWarn:  lipgloss.NewStyle().Foreground(lipgloss.Color("214")),
 		statusErr:   lipgloss.NewStyle().Foreground(lipgloss.Color("203")),
 		statusInfo:  lipgloss.NewStyle().Foreground(lipgloss.Color("111")),
+		dim:         lipgloss.NewStyle().Faint(true),
 		borderDim:   lipgloss.NewStyle().Foreground(lipgloss.Color("242")),
 		borderFocus: lipgloss.NewStyle().Foreground(lipgloss.Color("111")).Bold(true),
 		searchHit:   lipgloss.NewStyle().Reverse(true),

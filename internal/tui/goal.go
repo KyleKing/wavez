@@ -48,6 +48,8 @@ func (m Model) renderGoal() string {
 		}
 	}
 
+	body = clipBody(body, m.height-frameBorderRows, m.th)
+
 	return frame(m.width, "goal · "+info.Name, body, "g/"+keyEsc+" "+labelBack, m.th)
 }
 
