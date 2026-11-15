@@ -506,3 +506,32 @@ func TestThread_FitsTheTerminalAcrossHeightsAndChangeCounts(t *testing.T) {
 		}
 	}
 }
+
+// Tab has to change the frame, not only the footer: the focused panel carries
+// a marker as well as bold, so it reads on a monochrome terminal too.
+func TestThread_TabMarksTheFocusedPanel(t *testing.T) {
+	t.Parallel()
+
+	for _, sz := range []struct{ width, height int }{{80, 24}, {120, 40}} {
+		t.Run(fmt.Sprintf("%dx%d", sz.width, sz.height), func(t *testing.T) {
+			t.Parallel()
+
+			m := openThread(t, newSized(t, tui.Options{NoColor: true}, sz.width, sz.height), sampleThreads()[:1])
+			tab := tea.KeyPressMsg{Code: tea.KeyTab}
+
+			markers := []string{"▸ ledger", "▸ diff", "▸ message"}
+			for i, marker := range markers {
+				out := plainText(m.View().Content)
+				assert.Contains(t, out, marker)
+
+				for j, other := range markers {
+					if j != i {
+						assert.NotContains(t, out, other)
+					}
+				}
+
+				m = apply(t, m, tab)
+			}
+		})
+	}
+}

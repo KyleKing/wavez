@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 
 	"github.com/kyleking/wavez/internal/api"
 	"github.com/kyleking/wavez/internal/event"
@@ -590,7 +591,7 @@ func lastSeg(dir string) string {
 
 // ledgerLabelWidth is the inset the "ledger" label and the progress line
 // under it share, so both start at the same column.
-const ledgerLabelWidth = 8
+const ledgerLabelWidth = 9
 
 // transcriptHeight is what the terminal has left after the rows rendered
 // around the transcript, which grow a line per changed file.
@@ -609,19 +610,46 @@ func (m Model) nonTranscriptBody(info api.ThreadInfo) []string {
 func (m Model) threadHead(info api.ThreadInfo) []string {
 	inner := m.width - boxPad
 
-	head := []string{m.th.fgMuted.Render("ledger  " + truncate(ledgerLine(info), inner-ledgerLabelWidth))}
+	head := []string{
+		m.panelLabel("ledger", m.focus == focusTranscript) +
+			m.th.fgMuted.Render(truncate(ledgerLine(info), inner-ledgerLabelWidth)),
+	}
 	if progress := progressLine(info, m.now()); progress != "" {
-		head = append(head, m.th.fgMuted.Render("        "+truncate(progress, inner-ledgerLabelWidth)))
+		indent := strings.Repeat(" ", ledgerLabelWidth)
+		head = append(head, m.th.fgMuted.Render(indent+truncate(progress, inner-ledgerLabelWidth)))
 	}
 
 	return head
 }
 
+// panelLabel is the ledger line's label, ledgerLabelWidth cells wide with a
+// trailing space. The
+// focused panel carries a marker as well as the accent, because bold against
+// faint is all a monochrome terminal has and a marker survives a screenshot.
+func (m Model) panelLabel(name string, focused bool) string {
+	if focused {
+		return m.th.accent.Render(padRight("▸ "+name, ledgerLabelWidth))
+	}
+
+	return m.th.fgMuted.Render(padRight("  "+name, ledgerLabelWidth))
+}
+
+// panelRule is the rule above a panel, carrying its name and the focus cue.
+func (m Model) panelRule(name string, focused bool, width int) string {
+	lead, style := "─ ", m.th.fgMuted
+	if focused {
+		lead, style = "▸ ", m.th.accent
+	}
+
+	label := lead + name + " "
+
+	return style.Render(label + strings.Repeat("─", max(width-lipgloss.Width(label), 0)))
+}
+
 func (m Model) threadTail() []string {
 	inner := m.width - boxPad
-	sep := strings.Repeat("─", max(inner, 0))
 
-	tail := []string{sep}
+	tail := []string{m.panelRule("diff", m.focus == focusDiff, inner)}
 	tail = append(tail, m.diffPane(inner)...)
 	tail = append(tail, m.statusRows()...)
 
@@ -629,7 +657,7 @@ func (m Model) threadTail() []string {
 		tail = append(tail, m.searchLine(inner))
 	}
 
-	return append(tail, sep, m.thread.input.inlineView(m.th))
+	return append(tail, m.panelRule("message", m.focus == focusInput, inner), m.thread.input.inlineView(m.th))
 }
 
 func (m Model) threadBody(info api.ThreadInfo) []string {
