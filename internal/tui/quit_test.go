@@ -6,6 +6,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/exp/teatest/v2"
+	"github.com/stretchr/testify/assert"
 
 	"github.com/kyleking/wavez/internal/api"
 	"github.com/kyleking/wavez/internal/event"
@@ -64,21 +65,16 @@ func TestQuit_EscNeverQuits(t *testing.T) {
 	}
 }
 
-func TestQuit_QOutsideHomeDoesNotQuit(t *testing.T) {
+func TestQuit_QOutsideHomeGoesBackOneLevel(t *testing.T) {
 	t.Parallel()
 
-	tm := teatest.NewTestModel(t, tui.New(tui.Options{}), teatest.WithInitialTermSize(80, 24))
-	tm.Send(api.Reply{Kind: api.RepThreads, Threads: quitTestThreads()})
-	tm.Send(tea.KeyPressMsg{Code: tea.KeyEnter})
-	tm.Send(tea.KeyPressMsg{Code: 'q', Text: "q"})
-
-	timedOut := false
-	tm.WaitFinished(t,
-		teatest.WithFinalTimeout(shortPoll),
-		teatest.WithTimeoutFn(func(testing.TB) { timedOut = true }),
+	m := newSized(t, tui.Options{NoColor: true}, 80, 24)
+	m = apply(t, m,
+		api.Reply{Kind: api.RepThreads, Threads: quitTestThreads()},
+		tea.KeyPressMsg{Code: tea.KeyEnter},
 	)
+	assert.Contains(t, m.View().Content, "fix-lock-timeout · ", "the thread is open")
 
-	if !timedOut {
-		t.Fatal("q quit the program outside Home; it must be a no-op there")
-	}
+	m = apply(t, m, tea.KeyPressMsg{Code: 'q', Text: "q"})
+	assert.Contains(t, m.View().Content, "[q]quit", "q left the thread for Home, where it now quits")
 }

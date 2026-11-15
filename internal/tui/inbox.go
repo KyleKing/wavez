@@ -172,10 +172,13 @@ func (m Model) renderInbox() string {
 		body = append(body, m.th.fgMuted.Render("nothing waiting"))
 	}
 
-	hints := []hint{{keyEnter, "answer", ""}, {"o", labelOpen, ""}, {keyEsc, labelBack, ""}}
-	footer := footerHints(hints, m.width-boxPad)
+	footer := footerHints(inboxHints(), m.width-boxPad)
 
 	return frame(m.width, title, body, footer, m.th)
+}
+
+func inboxHints() []hint {
+	return pinHints(false, []hint{{keyEnter, "answer", ""}, {"o", labelOpen, ""}})
 }
 
 // parkedStepLine renders what a row's thread was doing just before it

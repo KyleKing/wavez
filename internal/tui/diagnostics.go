@@ -51,16 +51,14 @@ func bytesGB(b uint64) string {
 
 func diagnosticsHints(drilled bool) []hint {
 	if drilled {
-		return []hint{{keyEsc, "rows", ""}, {keyTab, "section", ""}, {"r", "reset", ""}, {"?", labelHelp, ""}}
+		return pinHints(false, []hint{{keyEsc, "rows", ""}, {keyTab, "section", ""}, {"r", "reset", ""}})
 	}
 
-	return []hint{
+	return pinHints(false, []hint{
 		{keyTab, "section", ""},
 		{keyEnter, "drill", ""},
 		{"r", "reset window", ""},
-		{keyEsc, labelBack, ""},
-		{"?", labelHelp, ""},
-	}
+	})
 }
 
 // pct converts a 0..1 ratio to a whole percentage for display.

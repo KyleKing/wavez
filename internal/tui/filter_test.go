@@ -60,7 +60,7 @@ func filterFixture(t *testing.T, width, height int) tui.Model {
 func pressC(t *testing.T, m tui.Model) tui.Model {
 	t.Helper()
 
-	return apply(t, m, tea.KeyPressMsg{Code: 'c', Text: "c"})
+	return apply(t, m, tea.KeyPressMsg{Code: 'f', Text: "f"})
 }
 
 // TestThreadFilter_EachCategoryKeepsOnlyItsOwnRows cycles the kind filter

@@ -4,4 +4,4 @@
 [1m│ [m    cat > NEXT_STEPS.md <<'EOF' # Next Steps EOF                            [1m │[m
 [1m│ [m[2m    cat is not on the list of commands that run without asking[m              [1m │[m
 [1m│ [m  ! add-jj-backend                                         > colocate or pu…[1m │[m
-[1m└ [enter]answer [o]open [esc]back ─────────────────────────────────────────────┘[m
+[1m└ [?]help [q]back [enter]answer [o]open ───────────────────────────────────────┘[m

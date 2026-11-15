@@ -6,4 +6,4 @@
 [1m│ [m    add-jj-backend   wavez           gating        0    59m    $0.00        [1m │[m
 [1m│ [m    flaky-ci         yak-shears      failed        0     1h    $0.00        [1m │[m
 [1m│ [m    release-notes    yak-shears      done          0     2h    $0.00        [1m │[m
-[1m└ [enter]open [n]new [v]goal [/]filter [S]sort [i]inbox [s]schedule [w]scope ──┘[m
+[1m└ [?]help [q]quit [enter]open [n]new [v]goal [/]filter [S]sort [i]inbox ───────┘[m

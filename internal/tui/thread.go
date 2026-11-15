@@ -178,13 +178,13 @@ func (m Model) threadNavKey(s string) (Model, tea.Cmd, bool) {
 		m.focus = focusDiff
 
 		return m, m.requestDiff(), true
-	case "a":
+	case "l":
 		if m.focus != focusDiff {
 			return m, nil, false
 		}
 
 		return m.askLine(), nil, true
-	case "f":
+	case "b":
 		mm, cmd := m.openNewThread(m.thread.activeID)
 
 		return mm, cmd, true
@@ -192,7 +192,7 @@ func (m Model) threadNavKey(s string) (Model, tea.Cmd, bool) {
 		mm, cmd := m.requestRestore()
 
 		return mm, cmd, true
-	case "c":
+	case "f":
 		return m.cycleKindFilter(), nil, true
 	case "s":
 		m.push(screenSummary)
@@ -257,7 +257,7 @@ func (m Model) threadPinKey(s string) (Model, tea.Cmd, bool) {
 		mm, cmd := m.cycleThinking()
 
 		return mm, cmd, true
-	case "m":
+	case "o":
 		mm, cmd := m.cycleRoute()
 
 		return mm, cmd, true
@@ -836,25 +836,29 @@ func threadHints(search searchState, focus int, filter filterCategory, mode vimM
 
 	hints := make([]hint, 0, len(head)+len(back)+threadHintTail)
 	hints = append(hints, head...)
+	hints = append(hints, hint{"d", "diff", "open the diff pane"})
+
+	if focus == focusDiff {
+		hints = append(hints, hint{"l", "ask-line", "ask about the selected diff line"})
+	}
+
 	hints = append(hints,
-		hint{"d", "diff", "open the diff pane"},
-		hint{"a", "ask-line", "ask about the selected diff line"},
-		hint{"f", "fork", "fork this thread"},
+		hint{"b", "fork", "fork this thread"},
 		hint{"[", "prev", "previous thread"},
 		hint{"]", "next", "next thread"},
 		hint{"i", labelInbox, "open pending prompts"},
 		hint{"u", "undo", "pick a checkpoint to restore"},
-		hint{"m", "route", "pick the next turn's model"},
+		hint{"o", "route", "pick the next turn's model"},
 		hint{"t", "think", "cycle thinking: default, off, on"},
 		hint{"F", "fuzzy", "fuzzy-search the transcript"},
 		hint{"g", "goal", "show this thread's goal"},
-		hint{"c", filterHintLabel(filter), "step the kind filter"},
+		hint{"f", filterHintLabel(filter), "step the kind filter"},
 		hint{"s", "summary", "group rows by kind"},
 		hint{"p", "timeline", "see the run as bars per turn"},
 	)
 	hints = append(hints, back...)
 
-	return append(hints, hint{"?", labelHelp, ""})
+	return pinHints(false, hints)
 }
 
 // filterBadge names an active kind filter in the header. A filter that keeps
@@ -868,7 +872,7 @@ func filterBadge(filter filterCategory) string {
 	return " · " + string(filter) + " only"
 }
 
-// filterHintLabel names what `c` does next: the category it would switch
+// filterHintLabel names what `f` does next: the category it would switch
 // to keeping, or that it would clear back to every row once every category
 // has been cycled through.
 func filterHintLabel(filter filterCategory) string {

@@ -658,14 +658,14 @@ func TestThreadKeys_AskLineForkAndDiff(t *testing.T) {
 		m = pressKey(t, m, 0, "down")
 	}
 
-	m = pressKey(t, m, 'a')
+	m = pressKey(t, m, 'l')
 	assert.Equal(t, focusInput, m.focus)
 	assert.Contains(t, m.thread.input.Value(), "internal/lease/lease.go:")
 
-	// `f` opens the fork form, carrying the parent and creating on enter.
+	// `b` opens the fork form, carrying the parent and creating on enter.
 	m.thread.input.SetValue("")
 	m.focus = focusDiff
-	m = pressKey(t, m, 'f')
+	m = pressKey(t, m, 'b')
 	require.Equal(t, screenNewThread, m.top())
 	assert.Equal(t, "t1", m.form.parent)
 
@@ -972,7 +972,7 @@ func TestModelScreen_ListFitsTheTerminal(t *testing.T) {
 	}
 
 	frame := strings.Join(lines, "\n")
-	for _, want := range []string{"> model-15", "showing", "[esc]back"} {
+	for _, want := range []string{"> model-15", "showing", "[q]back"} {
 		if !strings.Contains(frame, want) {
 			t.Errorf("frame is missing %q:\n%s", want, frame)
 		}

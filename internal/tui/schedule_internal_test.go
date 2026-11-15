@@ -6,16 +6,15 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-// The footer drops from the tail. Back and help go before open, since Esc
-// and the help key work everywhere and the footer is the only place open is
-// named.
+// The footer drops from the tail, and help and quit-or-back are pinned ahead
+// of every verb so a narrow terminal never loses the way out.
 func TestScheduleHintsDropByPriority(t *testing.T) {
 	t.Parallel()
 
 	full := footerHints(scheduleHints(false), 80)
-	narrow := footerHints(scheduleHints(false), 30)
+	narrow := footerHints(scheduleHints(false), 20)
 
-	assert.Contains(t, full, "[?]help")
-	assert.Contains(t, narrow, "[enter]open")
-	assert.NotContains(t, narrow, "[?]help")
+	assert.Contains(t, full, "[enter]open")
+	assert.Contains(t, narrow, "[?]help [q]back")
+	assert.NotContains(t, narrow, "[enter]open")
 }

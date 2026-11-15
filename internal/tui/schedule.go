@@ -401,11 +401,9 @@ func scheduleHints(leases bool) []hint {
 		locks = "lanes"
 	}
 
-	return []hint{
+	return pinHints(false, []hint{
 		{keyEnter, labelOpen, ""},
 		{"l", locks, ""},
 		{"x", "kill", ""},
-		{keyEsc, labelBack, ""},
-		{"?", labelHelp, ""},
-	}
+	})
 }

@@ -428,8 +428,10 @@ func (m Model) handleGlobalKey(s string) (Model, tea.Cmd, bool) {
 func (m Model) handleGlobalShortcut(s string) (Model, tea.Cmd, bool) {
 	switch s {
 	case "q":
-		if m.top() != screenHome {
-			return m, nil, false
+		if m.top() != screenHome || m.help || m.goal {
+			m.popOrClose()
+
+			return m, nil, true
 		}
 
 		m.quitting = true
@@ -462,6 +464,10 @@ func (m Model) handleGlobalShortcut(s string) (Model, tea.Cmd, bool) {
 	case "R":
 		return m.openRoutines()
 	case "i":
+		if m.top() == screenModels {
+			return m, nil, false
+		}
+
 		m.push(screenInbox)
 
 		return m, nil, true
@@ -687,7 +693,7 @@ func (m *Model) notePinnedFailure(prev, next api.ThreadInfo) {
 		return
 	}
 
-	m.status = next.Name + " failed while pinned to " + routeLabel(next.Override) + "; press m to reroute"
+	m.status = next.Name + " failed while pinned to " + routeLabel(next.Override) + "; press o to reroute"
 }
 
 // appendEvent folds e into its thread's transcript. When e lands on the

@@ -1024,7 +1024,7 @@ func homeHints(filtering bool) []hint {
 	// Ordered by what a reader loses least when the footer is too narrow:
 	// footerHints drops from the end, and the palette is the one entry that
 	// is also reachable from help.
-	return []hint{
+	return pinHints(true, []hint{
 		{keyEnter, labelOpen, ""},
 		{"n", "new", "start a new thread"},
 		{"v", "goal", "expand the row: goal, prompt, last rows"},
@@ -1036,9 +1036,7 @@ func homeHints(filtering bool) []hint {
 		{"A", "archive", "put the selected threads away, or bring them back"},
 		{"z", "archived", "read the archived threads instead of the working ones"},
 		{"D", "diag", "open the diagnostics panel"},
-		{"q", labelQuit, ""},
-		{"?", labelHelp, ""},
 		{":", "palette", "open the command palette"},
 		{"R", labelRoutines, "open the routines panel"},
-	}
+	})
 }

@@ -201,7 +201,7 @@ func panelInputScreens() []inputScreen {
 		{name: "models_install_open", build: func(t *testing.T, opts tui.Options, w, h int) tui.Model {
 			t.Helper()
 
-			return press(t, modelsScreen(t, opts, w, h), 'a')
+			return press(t, modelsScreen(t, opts, w, h), 'i')
 		}},
 		{name: "models_settings_edit_open", build: func(t *testing.T, opts tui.Options, w, h int) tui.Model {
 			t.Helper()

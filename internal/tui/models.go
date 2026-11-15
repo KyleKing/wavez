@@ -123,7 +123,7 @@ func (m Model) updateModelList(s string) (Model, tea.Cmd) {
 		if m.client != nil {
 			return m, m.client.modelCommand(api.Command{Kind: api.CmdModelCheck})
 		}
-	case "a":
+	case "i":
 		m.models.naming = true
 
 		return m, m.models.install.Focus()
@@ -384,7 +384,7 @@ const modelValueWidth = 12
 
 func (m Model) modelRows(budget int) []string {
 	if len(m.models.list) == 0 {
-		return []string{m.th.fgMuted.Render("no models installed · press a to install one")}
+		return []string{m.th.fgMuted.Render("no models installed · press i to install one")}
 	}
 
 	out := []string{m.th.fgMuted.Render(fmt.Sprintf("  %-22s %-9s %-7s %-8s %-8s %s",
@@ -502,15 +502,14 @@ func (m Model) modelHints() []hint {
 	case m.models.action != "":
 		return []hint{{"y", "confirm", ""}, {"n", labelCancel, ""}}
 	case m.models.settings:
-		return []hint{{keyEnter, "edit", ""}, {"0", "default", ""}, {keyEsc, labelBack, ""}}
+		return pinHints(false, []hint{{keyEnter, "edit", ""}, {"0", "default", ""}, {keyEsc, labelBack, ""}})
 	default:
-		return []hint{
+		return pinHints(false, []hint{
 			{keyEnter, "settings", ""},
 			{"u", "check", ""},
-			{"a", "install", ""},
+			{"i", "install", ""},
 			{"x", "uninstall", ""},
-			{keyEsc, labelBack, ""},
-		}
+		})
 	}
 }
 

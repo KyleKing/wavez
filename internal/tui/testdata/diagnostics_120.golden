@@ -7,4 +7,4 @@
 [1m│ [m  leases - held  - waiting -                                                                                        [1m │[m
 [1m│ [m  tools  142 calls  4 malformed (2.8%)  - escalations                                                               [1m │[m
 [1m│ [m  events 97/s  transcript 41.0k rows  compaction 3 runs  saved 12.4k tok                                            [1m │[m
-[1m└ [tab]section [enter]drill [r]reset window [esc]back [?]help ─────────────────────────────────────────────────────────┘[m
+[1m└ [?]help [q]back [tab]section [enter]drill [r]reset window ───────────────────────────────────────────────────────────┘[m

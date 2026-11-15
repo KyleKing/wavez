@@ -280,7 +280,7 @@ func TestThread_UndoConfirmationShowsWhatItDiscards(t *testing.T) {
 	threads := sampleThreads()[:1]
 	threads[0].Checkpoint = "op-abc"
 
-	m := newSized(t, tui.Options{NoColor: true}, 100, 30)
+	m := newSized(t, tui.Options{NoColor: true}, 140, 30)
 	m = openThread(t, m, threads)
 
 	assert.Contains(t, m.View().Content, "[u]undo")

@@ -17,7 +17,7 @@ func (m Model) renderHelp() string {
 	body := make([]string, 0, 8)
 	body = append(body,
 		"navigation   j/k up/down   g/G top/bottom   Tab/Shift+Tab focus panel",
-		"universal    Esc back   ? help   : palette   q quit (Home only)",
+		"universal    Esc back   ? help   : palette   q quit (Home) or back",
 	)
 
 	if m.top() == screenThread {
@@ -94,7 +94,7 @@ func (m Model) currentHints() []hint {
 	case screenThread:
 		return threadHints(m.thread.search, m.focus, m.thread.filter, m.thread.input.mode)
 	case screenInbox:
-		return []hint{{keyEnter, "answer", ""}, {"o", labelOpen, ""}, {keyEsc, labelBack, ""}}
+		return inboxHints()
 	case screenDiagnostics:
 		return diagnosticsHints(m.diagUI.drilled)
 	case screenModels:

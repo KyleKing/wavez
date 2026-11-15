@@ -69,6 +69,31 @@ func fitInput(width int, behindPrompt bool) int {
 	return max(avail, 1)
 }
 
+// pinHints puts help and quit-or-back ahead of hints, where footerHints never
+// reaches far enough to drop them. Only Home quits: on every other screen q
+// goes back one level, so a separate esc-back hint would repeat it.
+func pinHints(root bool, hints []hint) []hint {
+	quit := hint{"q", labelBack, "go back one level"}
+	if root {
+		quit = hint{"q", labelQuit, "quit wavez"}
+	}
+
+	out := make([]hint, 0, len(hints)+pinnedHints)
+	out = append(out, hint{"?", labelHelp, "list this screen's keys"}, quit)
+
+	for _, h := range hints {
+		if h.key == "?" || h.key == "q" || (!root && h.key == keyEsc && h.label == labelBack) {
+			continue
+		}
+
+		out = append(out, h)
+	}
+
+	return out
+}
+
+const pinnedHints = 2
+
 // footerHints renders as many hints as fit in width, highest priority first.
 func footerHints(hints []hint, width int) string {
 	var b strings.Builder

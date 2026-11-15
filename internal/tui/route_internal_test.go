@@ -54,7 +54,7 @@ func TestRoute_CycleReachesEveryTierAndBack(t *testing.T) {
 			fc := &fakeClient{}
 			m := openedThread(t, fc, api.ThreadInfo{ID: "t1", Name: "fix-lock", Dir: "wavez", Override: tc.current})
 
-			got, _ := m.Update(tea.KeyPressMsg{Code: 'm', Text: "m"})
+			got, _ := m.Update(tea.KeyPressMsg{Code: 'o', Text: "o"})
 			_, ok := got.(Model)
 			require.True(t, ok)
 
