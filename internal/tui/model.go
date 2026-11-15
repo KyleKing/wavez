@@ -54,7 +54,7 @@ type Model struct {
 	diffs       map[string][]diffRow
 	now         func() time.Time
 	dir         string
-	status      string
+	status      statusLine
 	toast       toastState
 	threads     []api.ThreadInfo
 	routines    []api.RoutineInfo
@@ -115,7 +115,7 @@ func New(opts Options) Model {
 
 	snippets, err := snippet.LoadAll(opts.Dir)
 	if err != nil {
-		m.status = "loading snippets: " + err.Error()
+		m.sayProblem("loading snippets: " + err.Error())
 	}
 
 	m.snippets = snippets
@@ -173,7 +173,7 @@ func (m *Model) closeOverlay() bool {
 	}
 	if m.restore.open {
 		m.restore = restoreState{}
-		m.status = "undo canceled"
+		m.say("undo canceled")
 
 		return true
 	}
@@ -305,16 +305,12 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case restoreErrMsg:
 		m.restore = restoreState{}
-		m.status = "undo failed: " + msg.err.Error()
+		m.sayProblem("undo failed: " + msg.err.Error())
 
 		return m, nil
 
 	case connErrMsg:
-		if msg.err != nil {
-			m.status = "connection error: " + msg.err.Error()
-		} else {
-			m.status = "daemon closed the connection"
-		}
+		m.sayProblem(explainDaemonError(msg.err))
 
 		return m, nil
 	}
@@ -608,7 +604,7 @@ func (m *Model) applyScreenReply(r api.Reply) {
 	case api.RepModels:
 		m.applyModels(r)
 	case api.RepError:
-		m.status = r.Error
+		m.sayProblem(explainRefusal(r.Error))
 		// A preview that failed has nothing to confirm against, and leaving
 		// the prompt open would offer to act on a model the registry refused.
 		m.models.action, m.models.pending, m.models.confirm = "", "", ""
@@ -628,7 +624,7 @@ func (m *Model) applyModels(r api.Reply) {
 	m.models.cursor = min(m.models.cursor, max(len(r.Models)-1, 0))
 
 	if m.models.action == "" && r.Note != "" {
-		m.status = r.Note
+		m.say(r.Note)
 	}
 }
 
@@ -644,7 +640,7 @@ func (m *Model) applyRoutines(next []api.RoutineInfo) {
 	for i := range m.routines {
 		if m.routines[i].Name == next[0].Name {
 			m.routines[i] = next[0]
-			m.status = ""
+			m.clearStatus()
 
 			return
 		}
@@ -693,7 +689,10 @@ func (m *Model) notePinnedFailure(prev, next api.ThreadInfo) {
 		return
 	}
 
-	m.status = next.Name + " failed while pinned to " + routeLabel(next.Override) + "; press o to reroute"
+	m.status = statusLine{
+		problem: true, screen: screenThread,
+		text: next.Name + " failed while pinned to " + routeLabel(next.Override) + "; press o to reroute",
+	}
 }
 
 // appendEvent folds e into its thread's transcript. When e lands on the

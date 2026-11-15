@@ -77,7 +77,7 @@ func (m Model) updateDiagnosticsKey(s string) (Model, tea.Cmd) {
 	case keyEnter:
 		m.diagUI.drilled = !m.diagUI.drilled
 	case "r":
-		m.status = "diagnostics window reset"
+		m.say("diagnostics window reset")
 
 		if m.client != nil {
 			return m, m.client.resetDiag()
@@ -146,6 +146,8 @@ func (m Model) renderDiagnostics() string {
 	}
 
 	footer := footerHints(diagnosticsHints(m.diagUI.drilled), m.width-boxPad)
+
+	body = append(body, m.statusRows()...)
 
 	return frame(m.width, "diagnostics", body, footer, m.th)
 }

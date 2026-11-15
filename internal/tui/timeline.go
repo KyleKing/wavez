@@ -78,6 +78,8 @@ func (m Model) renderTimeline() string {
 	title := "timeline · " + info.Name
 	footer := footerHints(timelineHints(), inner)
 
+	body = append(body, m.statusRows()...)
+
 	return frame(m.width, title, body, footer, m.th)
 }
 

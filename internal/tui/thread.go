@@ -623,9 +623,7 @@ func (m Model) threadTail() []string {
 
 	tail := []string{sep}
 	tail = append(tail, m.diffPane(inner)...)
-	if m.status != "" {
-		tail = append(tail, m.th.statusWarn.Render(truncate(m.status, inner)))
-	}
+	tail = append(tail, m.statusRows()...)
 
 	if m.thread.search.visible() {
 		tail = append(tail, m.searchLine(inner))

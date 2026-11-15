@@ -109,18 +109,18 @@ func TestRoute_FailureOnAPinnedTierSaysHowToGetOff(t *testing.T) {
 	}
 
 	m.applyReply(api.Reply{Kind: api.RepThreads, Threads: []api.ThreadInfo{failed}})
-	assert.Contains(t, m.status, "pinned to fast")
+	assert.Contains(t, m.status.text, "pinned to fast")
 
-	m.status = ""
+	m.clearStatus()
 	m.applyReply(api.Reply{Kind: api.RepThreads, Threads: []api.ThreadInfo{failed}})
-	assert.Empty(t, m.status, "a repeated poll of the same failure must not re-announce it")
+	assert.Empty(t, m.status.text, "a repeated poll of the same failure must not re-announce it")
 
 	// A second run that fails before any poll sees it working never leaves
 	// the failed state, and still has to be announced.
 	next := failed
 	next.Seq = 19
 	m.applyReply(api.Reply{Kind: api.RepThreads, Threads: []api.ThreadInfo{next}})
-	assert.Contains(t, m.status, "pinned to fast")
+	assert.Contains(t, m.status.text, "pinned to fast")
 }
 
 // The thinking cycle starts at off because that is the setting that pays:

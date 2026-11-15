@@ -48,7 +48,7 @@ func TestRoutinesKeys_RunAndDisabledRow(t *testing.T) {
 	if len(fc.ranRoutines) != 1 {
 		t.Errorf("ranRoutines = %v, want a disabled routine not to run", fc.ranRoutines)
 	}
-	if m.status == "" {
+	if m.status.text == "" {
 		t.Error("a disabled routine must say why it did not run")
 	}
 }

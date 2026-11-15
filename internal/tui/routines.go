@@ -60,7 +60,7 @@ func (m Model) updateRoutinesKey(_ tea.KeyPressMsg, s string) (Model, tea.Cmd) {
 
 func (m Model) runRoutine(row api.RoutineInfo) (Model, tea.Cmd) {
 	if !row.Enabled {
-		m.status = row.Name + " is disabled in .wavez.pkl"
+		m.say(row.Name + " is disabled in .wavez.pkl: enable it there to run it")
 
 		return m, nil
 	}
@@ -69,7 +69,7 @@ func (m Model) runRoutine(row api.RoutineInfo) (Model, tea.Cmd) {
 		return m, nil
 	}
 
-	m.status = "running " + row.Name
+	m.say("running " + row.Name)
 
 	return m, m.client.runRoutine(row.Name)
 }
@@ -114,6 +114,8 @@ func (m Model) renderRoutines() string {
 
 	title := fmt.Sprintf("routines · %d", len(rows))
 	footer := footerHints(routinesHints(), m.width-boxPad)
+
+	body = append(body, m.statusRows()...)
 
 	return frame(m.width, title, body, footer, m.th)
 }

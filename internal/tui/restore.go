@@ -45,12 +45,12 @@ type restoreErrMsg struct{ err error }
 func (m Model) requestRestore() (Model, tea.Cmd) {
 	info, ok := m.activeThread()
 	if !ok {
-		m.status = msgNoThread
+		m.say(msgNoThread)
 
 		return m, nil
 	}
 	if info.Checkpoint == "" {
-		m.status = info.Name + " has no checkpoint yet"
+		m.say(info.Name + " has no checkpoint yet: send it a prompt first")
 
 		return m, nil
 	}
@@ -58,7 +58,7 @@ func (m Model) requestRestore() (Model, tea.Cmd) {
 		return m, nil
 	}
 
-	m.status = ""
+	m.clearStatus()
 
 	return m, m.client.restoreTo(info.ID, "", false)
 }
@@ -68,7 +68,7 @@ func (m Model) updateRestoreKey(s string) (Model, tea.Cmd) {
 	case "y", keyEnter:
 		threadID, target := m.restore.threadID, m.restore.target()
 		m.restore = restoreState{}
-		m.status = "restoring…"
+		m.say("restoring…")
 
 		if m.client == nil {
 			return m, nil
@@ -78,7 +78,7 @@ func (m Model) updateRestoreKey(s string) (Model, tea.Cmd) {
 	case "j", keyDown:
 		if m.restore.cursor < len(m.restore.edits) {
 			m.restore.cursor++
-			m.status = ""
+			m.clearStatus()
 
 			return m, m.client.restoreTo(m.restore.threadID, m.restore.target(), false)
 		}
@@ -87,7 +87,7 @@ func (m Model) updateRestoreKey(s string) (Model, tea.Cmd) {
 	case "k", keyUp:
 		if m.restore.cursor > 0 {
 			m.restore.cursor--
-			m.status = ""
+			m.clearStatus()
 
 			return m, m.client.restoreTo(m.restore.threadID, m.restore.target(), false)
 		}
@@ -95,7 +95,7 @@ func (m Model) updateRestoreKey(s string) (Model, tea.Cmd) {
 		return m, nil
 	case "n":
 		m.restore = restoreState{}
-		m.status = "undo canceled"
+		m.say("undo canceled")
 
 		return m, nil
 	default:
@@ -106,9 +106,9 @@ func (m Model) updateRestoreKey(s string) (Model, tea.Cmd) {
 func (m *Model) applyRestore(r api.Restore) {
 	if r.Restored {
 		m.restore = restoreState{}
-		m.status = "restored to checkpoint " + shortCheckpoint(r.Checkpoint) + ", discarded " + statTotal(r.Summary)
+		m.say("restored to checkpoint " + shortCheckpoint(r.Checkpoint) + ", discarded " + statTotal(r.Summary))
 		if r.Scoped {
-			m.status += " (this thread's paths only)"
+			m.status.text += " (this thread's paths only)"
 		}
 
 		return

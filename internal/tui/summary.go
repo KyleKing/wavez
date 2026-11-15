@@ -50,6 +50,8 @@ func (m Model) renderSummary() string {
 	title := "summary · " + info.Name
 	footer := footerHints(summaryHints(), inner)
 
+	body = append(body, m.statusRows()...)
+
 	return frame(m.width, title, body, footer, m.th)
 }
 

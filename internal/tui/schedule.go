@@ -135,13 +135,13 @@ func (m Model) updateScheduleKey(_ tea.KeyPressMsg, s string) (Model, tea.Cmd) {
 func (m Model) killLane() (Model, tea.Cmd) {
 	lanes := m.schedule.Lanes
 	if len(lanes) == 0 {
-		m.status = msgNoThread
+		m.say(msgNoThread)
 
 		return m, nil
 	}
 
 	lane := lanes[m.cappedLane()]
-	m.status = "killed " + lane.Thread
+	m.say("killed " + lane.Thread)
 
 	if m.client == nil {
 		return m, nil
@@ -171,6 +171,8 @@ func (m Model) renderSchedule() string {
 	body = append(body, m.gateSection()...)
 
 	footer := footerHints(scheduleHints(m.sched.leases), m.width-boxPad)
+
+	body = append(body, m.statusRows()...)
 
 	return frame(m.width, title, body, footer, m.th)
 }

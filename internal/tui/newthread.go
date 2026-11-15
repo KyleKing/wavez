@@ -101,7 +101,7 @@ func (m Model) renderNewThread() string {
 		title = "fork · inherits the change set, not the transcript"
 	}
 
-	body := []string{
+	body := append([]string{
 		"",
 		"in " + rootBase(m.dir),
 		"",
@@ -109,7 +109,7 @@ func (m Model) renderNewThread() string {
 		"",
 		cycleLabel + m.form.cycle.View(),
 		"",
-	}
+	}, m.statusRows()...)
 
 	return frame(m.width, title, body, footerHints(newThreadHints(), m.width-boxPad), m.th)
 }

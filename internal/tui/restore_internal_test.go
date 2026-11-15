@@ -64,8 +64,8 @@ func TestRestoreKey_ConfirmsBeforeRestoring(t *testing.T) {
 		ThreadID: "t1", Checkpoint: "op-abcdef0123456", Summary: stat, Restored: true,
 	}})
 	assert.False(t, m.restore.open)
-	assert.Contains(t, m.status, "restored to checkpoint op-abcdef012")
-	assert.Contains(t, m.status, "1 files changed")
+	assert.Contains(t, m.status.text, "restored to checkpoint op-abcdef012")
+	assert.Contains(t, m.status.text, "1 files changed")
 }
 
 // Refusing leaves the tree alone, however the refusal is spelled.
@@ -97,7 +97,7 @@ func TestRestoreKey_RefusePathsSendNothing(t *testing.T) {
 
 			assert.False(t, m.restore.open)
 			assert.Empty(t, fc.restores, "a refused undo sends no command")
-			assert.Equal(t, "undo canceled", m.status)
+			assert.Equal(t, "undo canceled", m.status.text)
 		})
 	}
 }
@@ -112,15 +112,15 @@ func TestRestore_FailuresAreReported(t *testing.T) {
 
 	m = pressKey(t, m, 'u')
 	assert.Empty(t, fc.restores, "a thread with no checkpoint sends no command")
-	assert.Equal(t, "fix-lock has no checkpoint yet", m.status)
+	assert.Equal(t, "fix-lock has no checkpoint yet: send it a prompt first", m.status.text)
 
 	m.applyReply(api.Reply{Kind: api.RepError, Error: "daemon: nothing has changed since the checkpoint"})
-	assert.Equal(t, "daemon: nothing has changed since the checkpoint", m.status)
+	assert.Equal(t, "daemon: nothing has changed since the checkpoint", m.status.text)
 
 	updated, _ := m.Update(restoreErrMsg{err: errRestoreFailed})
 
 	um, ok := updated.(Model)
 	require.True(t, ok)
-	assert.Contains(t, um.status, "undo failed: restore left the working copy changed")
+	assert.Contains(t, um.status.text, "undo failed: restore left the working copy changed")
 	assert.False(t, um.restore.open)
 }

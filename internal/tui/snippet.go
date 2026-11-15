@@ -38,14 +38,14 @@ func (m Model) completeSnippet() Model {
 	case 1:
 		m.thread.input.snapshot()
 		m.thread.input.replaceSpan(start, to, m.snippets[names[0]])
-		m.status = ""
+		m.clearStatus()
 	default:
 		if lcp := longestCommonPrefix(names); len(lcp) > len(prefix) {
 			m.thread.input.snapshot()
 			m.thread.input.replaceSpan(start, to, lcp)
 		}
 
-		m.status = "snippets: " + strings.Join(names, ", ")
+		m.say("snippets: " + strings.Join(names, ", "))
 	}
 
 	return m
@@ -108,7 +108,7 @@ func (m Model) saveSnippet(name string, user bool) (Model, tea.Cmd) {
 	if user {
 		p, err := snippet.UserPath()
 		if err != nil {
-			m.status = "saving snippet: " + err.Error()
+			m.sayProblem("saving snippet: " + err.Error())
 
 			return m, nil
 		}
@@ -118,7 +118,7 @@ func (m Model) saveSnippet(name string, user bool) (Model, tea.Cmd) {
 
 	existing, err := snippet.Load(path)
 	if err != nil {
-		m.status = "saving snippet: " + err.Error()
+		m.sayProblem("saving snippet: " + err.Error())
 
 		return m, nil
 	}
@@ -130,27 +130,27 @@ func (m Model) saveSnippet(name string, user bool) (Model, tea.Cmd) {
 	existing[name] = m.thread.input.Value()
 
 	if err := snippet.Save(path, existing); err != nil {
-		m.status = "saving snippet: " + err.Error()
+		m.sayProblem("saving snippet: " + err.Error())
 
 		return m, nil
 	}
 
 	merged, err := snippet.LoadAll(m.dir)
 	if err != nil {
-		m.status = "saving snippet: " + err.Error()
+		m.sayProblem("saving snippet: " + err.Error())
 
 		return m, nil
 	}
 
 	m.snippets = merged
-	m.status = fmt.Sprintf("saved snippet %q", name)
+	m.say(fmt.Sprintf("saved snippet %q", name))
 
 	return m, nil
 }
 
 func (m Model) listSnippets() Model {
 	if len(m.snippets) == 0 {
-		m.status = "no saved snippets"
+		m.say("no saved snippets")
 
 		return m
 	}
@@ -162,7 +162,7 @@ func (m Model) listSnippets() Model {
 
 	sort.Strings(names)
 
-	m.status = "snippets: " + strings.Join(names, ", ")
+	m.say("snippets: " + strings.Join(names, ", "))
 
 	return m
 }

@@ -663,6 +663,8 @@ func (m Model) renderHome() string {
 
 	footer := footerHints(homeHints(m.home.filtering), m.width-boxPad)
 
+	body = append(body, m.statusRows()...)
+
 	return frame(m.width, title, body, footer, m.th)
 }
 
@@ -725,6 +727,8 @@ func (m Model) homeListBudget() int {
 	if m.home.filtering {
 		chrome++
 	}
+
+	chrome += len(m.statusRows())
 
 	return max(m.height-chrome, 1)
 }

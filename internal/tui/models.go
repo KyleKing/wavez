@@ -118,7 +118,7 @@ func (m Model) updateModelList(s string) (Model, tea.Cmd) {
 	case keyK, keyUp:
 		m.models.cursor = max(m.models.cursor-1, 0)
 	case "u":
-		m.status = "checking the registry"
+		m.say("checking the registry")
 
 		if m.client != nil {
 			return m, m.client.modelCommand(api.Command{Kind: api.CmdModelCheck})
@@ -194,7 +194,7 @@ func (m Model) updateModelConfirm(s string) (Model, tea.Cmd) {
 	}
 
 	m.models.action, m.models.pending, m.models.confirm = "", "", ""
-	m.status = string(action) + "ing " + name
+	m.say(string(action) + "ing " + name)
 
 	if m.client == nil {
 		return m, nil
@@ -335,6 +335,8 @@ func (m Model) renderModels() string {
 	title := fmt.Sprintf("models · %d installed · %s on disk", len(m.models.list), bytesGB(total))
 	pane := m.modelPaneRows()
 	body := append(m.modelRows(m.modelListBudget(len(pane))), pane...)
+
+	body = append(body, m.statusRows()...)
 
 	return frame(m.width, title, body, footerHints(m.modelHints(), m.width-boxPad), m.th)
 }

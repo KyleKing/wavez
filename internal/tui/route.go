@@ -83,7 +83,7 @@ func thinkingLabel(t *bool) string {
 func (m Model) cycleThinking() (Model, tea.Cmd) {
 	info, ok := m.activeThread()
 	if !ok {
-		m.status = msgNoThread
+		m.say(msgNoThread)
 
 		return m, nil
 	}
@@ -96,12 +96,12 @@ func (m Model) cycleThinking() (Model, tea.Cmd) {
 func (m Model) setThinking(thinking *bool) (Model, tea.Cmd) {
 	info, ok := m.activeThread()
 	if !ok {
-		m.status = msgNoThread
+		m.say(msgNoThread)
 
 		return m, nil
 	}
 
-	m.status = info.Name + " thinking " + thinkingLabel(thinking) + " from the next turn"
+	m.say(info.Name + " thinking " + thinkingLabel(thinking) + " from the next turn")
 
 	if m.client == nil {
 		return m, nil
@@ -113,7 +113,7 @@ func (m Model) setThinking(thinking *bool) (Model, tea.Cmd) {
 func (m Model) cycleRoute() (Model, tea.Cmd) {
 	info, ok := m.activeThread()
 	if !ok {
-		m.status = msgNoThread
+		m.say(msgNoThread)
 
 		return m, nil
 	}
@@ -127,15 +127,15 @@ func (m Model) cycleRoute() (Model, tea.Cmd) {
 func (m Model) setRoute(override router.Choice) (Model, tea.Cmd) {
 	info, ok := m.activeThread()
 	if !ok {
-		m.status = msgNoThread
+		m.say(msgNoThread)
 
 		return m, nil
 	}
 
 	if override == "" {
-		m.status = info.Name + " routes automatically from the next turn"
+		m.say(info.Name + " routes automatically from the next turn")
 	} else {
-		m.status = info.Name + " is pinned to " + routeLabel(override) + " from the next turn"
+		m.say(info.Name + " is pinned to " + routeLabel(override) + " from the next turn")
 	}
 
 	if m.client == nil {

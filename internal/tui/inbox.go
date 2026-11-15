@@ -174,6 +174,8 @@ func (m Model) renderInbox() string {
 
 	footer := footerHints(inboxHints(), m.width-boxPad)
 
+	body = append(body, m.statusRows()...)
+
 	return frame(m.width, title, body, footer, m.th)
 }
 
