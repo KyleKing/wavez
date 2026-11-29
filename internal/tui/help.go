@@ -96,7 +96,7 @@ func (m Model) currentHints() []hint {
 	case screenModels:
 		return m.modelHints()
 	case screenSchedule:
-		return scheduleHints(m.sched.leases)
+		return scheduleHints(m.sched.leases, m.sched.killing != "")
 	case screenRoutines:
 		return routinesHints()
 	case screenSummary:

@@ -200,6 +200,12 @@ func (m *Model) closeScreenState() bool {
 
 		return true
 	}
+	if m.top() == screenSchedule && m.sched.killing != "" {
+		m.sched.killing = ""
+		m.say("kept the turn running")
+
+		return true
+	}
 	if m.top() == screenModels && m.closeModelsOverlay() {
 		return true
 	}

@@ -19,7 +19,9 @@ type scheduleState struct {
 	// offset is the first lane drawn, so the cursor stays on screen in a
 	// lane list longer than the terminal, the way Home's rows do.
 	offset int
-	leases bool
+	// killing is the thread ID an open kill confirmation is about.
+	killing string
+	leases  bool
 }
 
 // Lane cells are one column each, so the lane alphabet is its own: Home's
@@ -110,6 +112,10 @@ func (m Model) refreshSchedule() (Model, tea.Cmd) {
 func (m Model) updateScheduleKey(_ tea.KeyPressMsg, s string) (Model, tea.Cmd) {
 	lanes := m.schedule.Lanes
 
+	if m.sched.killing != "" {
+		return m.answerKill(s)
+	}
+
 	switch s {
 	case keyJ, keyDown:
 		m.sched.cursor = min(m.sched.cursor+1, max(len(lanes)-1, 0))
@@ -128,10 +134,11 @@ func (m Model) updateScheduleKey(_ tea.KeyPressMsg, s string) (Model, tea.Cmd) {
 	return m, nil
 }
 
-// killLane cancels the selected thread's turn. Pausing one is not offered:
-// the daemon can stop a turn, and a paused turn would have to hold the
-// model's memory while doing nothing, which is what admission exists to
-// avoid.
+// killLane asks before it cancels a running turn, because the turn's work is
+// lost. A lane that is not running has nothing to kill, and says so. Pausing
+// one is not offered: the daemon can stop a turn, and a paused turn would
+// have to hold the model's memory while doing nothing, which is what
+// admission exists to avoid.
 func (m Model) killLane() (Model, tea.Cmd) {
 	lanes := m.schedule.Lanes
 	if len(lanes) == 0 {
@@ -141,13 +148,59 @@ func (m Model) killLane() (Model, tea.Cmd) {
 	}
 
 	lane := lanes[m.cappedLane()]
-	m.say("killed " + lane.Thread)
+	if !laneRunning(lane) {
+		m.say(lane.Thread + " is not running, so there is nothing to kill")
+
+		return m, nil
+	}
+
+	m.sched.killing = lane.ThreadID
+	m.say("kill " + lane.Thread + "? it loses the turn in flight  [y]es [n]o")
+
+	return m, nil
+}
+
+// answerKill takes the confirmation's key: y kills, anything else keeps the
+// turn running.
+func (m Model) answerKill(s string) (Model, tea.Cmd) {
+	id := m.sched.killing
+	m.sched.killing = ""
+
+	name := id
+
+	for i := range m.schedule.Lanes {
+		if m.schedule.Lanes[i].ThreadID == id {
+			name = m.schedule.Lanes[i].Thread
+		}
+	}
+
+	if s != "y" {
+		m.say("kept " + name + " running")
+
+		return m, nil
+	}
+
+	m.say("killed " + name)
 
 	if m.client == nil {
 		return m, nil
 	}
 
-	return m, m.client.cancel(lane.ThreadID)
+	return m, m.client.cancel(id)
+}
+
+// laneRunning reports whether the lane's latest cell is a turn in flight.
+func laneRunning(lane api.Lane) bool {
+	if len(lane.Cells) == 0 {
+		return false
+	}
+
+	switch lane.Cells[len(lane.Cells)-1] {
+	case event.StateWorking, event.StateGating, event.StateBlocked, event.StateNeedsIn:
+		return true
+	default:
+		return false
+	}
 }
 
 func (m Model) cappedLane() int {
@@ -170,7 +223,7 @@ func (m Model) renderSchedule() string {
 	}
 	body = append(body, m.gateSection()...)
 
-	footer := footerHints(scheduleHints(m.sched.leases), m.width-boxPad)
+	footer := footerHints(scheduleHints(m.sched.leases, m.sched.killing != ""), m.width-boxPad)
 
 	body = append(body, m.statusRows()...)
 
@@ -397,7 +450,11 @@ func sectionRule(label string, width int) string {
 	return label + " " + strings.Repeat("─", fill)
 }
 
-func scheduleHints(leases bool) []hint {
+func scheduleHints(leases bool, killing bool) []hint {
+	if killing {
+		return []hint{{"y", "kill", ""}, {"n", "keep running", ""}}
+	}
+
 	locks := "locks"
 	if leases {
 		locks = "lanes"

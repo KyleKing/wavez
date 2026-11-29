@@ -11,8 +11,8 @@ import (
 func TestScheduleHintsDropByPriority(t *testing.T) {
 	t.Parallel()
 
-	full := footerHints(scheduleHints(false), 80)
-	narrow := footerHints(scheduleHints(false), 20)
+	full := footerHints(scheduleHints(false, false), 80)
+	narrow := footerHints(scheduleHints(false, false), 20)
 
 	assert.Contains(t, full, "[enter]open")
 	assert.Contains(t, narrow, "[?]help [q]back")
