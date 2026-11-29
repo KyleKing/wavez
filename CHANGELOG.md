@@ -1,3 +1,9 @@
+## v3.8.1 (2026-11-29)
+
+### Fix
+
+- use postflight_steps in the Homebrew cask
+
 ## v3.8.0 (2026-11-25)
 
 ### Feat
