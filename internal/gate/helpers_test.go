@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -59,10 +60,8 @@ func readFile(t *testing.T, root, name string) string {
 // the real PATH for the rest.
 func without(tools ...string) gate.Option {
 	return gate.WithLookPath(func(name string) (string, error) {
-		for _, tool := range tools {
-			if tool == name {
-				return "", errNotInstalled
-			}
+		if slices.Contains(tools, name) {
+			return "", errNotInstalled
 		}
 
 		return exec.LookPath(name)

@@ -1,6 +1,9 @@
 package transcript
 
-import "strings"
+import (
+	"slices"
+	"strings"
+)
 
 // simpleCommand is one command of a shell line: its words, and whether it
 // redirects output into a file.
@@ -113,13 +116,7 @@ func (s *splitter) redirect(runes []rune, i int) int {
 }
 
 func isHarmless(target string) bool {
-	for _, h := range harmlessRedirects {
-		if target == h {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(harmlessRedirects, target)
 }
 
 func isDigits(word string) bool {

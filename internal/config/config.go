@@ -194,8 +194,7 @@ func Parse(path string, data []byte) (Config, error) {
 
 	cfg, err := raw.parse()
 	if err != nil {
-		var invalid *Error
-		if errors.As(err, &invalid) {
+		if invalid, ok := errors.AsType[*Error](err); ok {
 			invalid.Path = path
 		}
 

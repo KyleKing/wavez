@@ -146,8 +146,7 @@ func status(err error, name string, stderr io.Writer) int {
 		return 0
 	}
 
-	var code exitError
-	if errors.As(err, &code) {
+	if code, ok := errors.AsType[exitError](err); ok {
 		return int(code)
 	}
 

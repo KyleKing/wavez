@@ -85,8 +85,7 @@ func (r *Refactorer) Extract(ctx context.Context, spec, newName string) (Extract
 	}
 
 	if res.StillBroken, err = s.verify(ctx, []string{pf.rel}); err != nil {
-		var build *BuildError
-		if errors.As(err, &build) {
+		if _, ok := errors.AsType[*BuildError](err); ok {
 			err = fmt.Errorf("%w\ngopls extracted these lines into code that does not compile, a gopls bug; "+
 				"try a different range, or edit by hand", err)
 		}

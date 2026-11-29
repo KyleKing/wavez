@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"go/format"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -169,8 +170,8 @@ func (sel *selection) names(file string) string {
 func cut(src []byte, spans []span) []byte {
 	out := src
 
-	for i := len(spans) - 1; i >= 0; i-- {
-		wide := widen(out, spans[i])
+	for _, span := range slices.Backward(spans) {
+		wide := widen(out, span)
 		out = splice(out, wide.start, wide.end, "")
 	}
 

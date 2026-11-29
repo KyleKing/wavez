@@ -2,6 +2,7 @@ package refactor_test
 
 import (
 	"io/fs"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -114,9 +115,7 @@ func fixture(t *testing.T, extra map[string]string) string {
 		"lib/lib_test.go": libTestSource,
 		"app/app.go":      appSource,
 	}
-	for name, content := range extra {
-		files[name] = content
-	}
+	maps.Copy(files, extra)
 
 	for name, content := range files {
 		path := filepath.Join(root, filepath.FromSlash(name))

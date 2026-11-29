@@ -64,8 +64,6 @@ func TestFindRoot_WalkEndsWhereTheParentStopsChanging(t *testing.T) {
 
 // A run started below the root names its directory ".", which has no parent
 // to walk up to until it is made absolute.
-//
-//nolint:paralleltest // it changes the working directory
 func TestFindRoot_FromBelowTheRootByARelativePath(t *testing.T) {
 	root := t.TempDir()
 	sub := filepath.Join(root, "pkg", "deep")

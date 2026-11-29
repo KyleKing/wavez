@@ -178,8 +178,7 @@ func parse(file string, data []byte) (Goal, error) {
 
 	meta, err := toml.Decode(string(data), &raw)
 	if err != nil {
-		var syntax toml.ParseError
-		if errors.As(err, &syntax) {
+		if syntax, ok := errors.AsType[toml.ParseError](err); ok {
 			return Goal{}, &Error{Path: file, Line: syntax.Position.Line, Problem: syntax.Message}
 		}
 

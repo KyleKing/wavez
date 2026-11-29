@@ -65,7 +65,6 @@ func TestInit_NonGoProjectGetsNoRefactorSkill(t *testing.T) {
 	assert.NoDirExists(t, filepath.Join(dir, ".claude", "skills"))
 }
 
-//nolint:paralleltest // t.Chdir changes the directory of the whole process
 func TestInit_FromASubdirectoryUsesTheRepositoryRoot(t *testing.T) {
 	if _, err := exec.LookPath("git"); err != nil {
 		t.Skip("NOT TESTED: git is not on PATH, so init from a subdirectory of a repository did not run")

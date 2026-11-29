@@ -1,6 +1,7 @@
 package reduce_test
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -84,13 +85,7 @@ func TestWithoutGoTests(t *testing.T) {
 
 	named := func(names ...string) func(string, string) bool {
 		return func(_, test string) bool {
-			for _, name := range names {
-				if name == test {
-					return true
-				}
-			}
-
-			return false
+			return slices.Contains(names, test)
 		}
 	}
 

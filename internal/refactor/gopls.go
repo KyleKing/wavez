@@ -55,8 +55,7 @@ func (t toolchain) run(ctx context.Context, program string, args ...string) (str
 		return "", fmt.Errorf("running %s: %w", program, ctxErr)
 	}
 
-	var exit *exec.ExitError
-	if errors.As(err, &exit) {
+	if _, ok := errors.AsType[*exec.ExitError](err); ok {
 		return "", &commandError{output: strings.TrimSpace(stderr.String() + stdout.String())}
 	}
 
@@ -66,8 +65,7 @@ func (t toolchain) run(ctx context.Context, program string, args ...string) (str
 func (t toolchain) runGopls(ctx context.Context, op string, args ...string) (string, error) {
 	out, err := t.run(ctx, t.gopls, args...)
 
-	var failed *commandError
-	if errors.As(err, &failed) {
+	if failed, ok := errors.AsType[*commandError](err); ok {
 		return "", &GoplsError{Op: op, Reason: t.relativize(strings.TrimPrefix(failed.output, "gopls: "))}
 	}
 

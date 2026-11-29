@@ -177,7 +177,7 @@ func beside(ctx context.Context, git, root, file string) []string {
 
 	var files []string
 
-	for _, name := range strings.Fields(string(out)) {
+	for name := range strings.FieldsSeq(string(out)) {
 		if testFile.MatchString(name) && path.Dir(name) == path.Dir(file) {
 			files = append(files, name)
 		}

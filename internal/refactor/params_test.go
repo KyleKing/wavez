@@ -1,6 +1,7 @@
 package refactor_test
 
 import (
+	"maps"
 	"runtime"
 	"testing"
 
@@ -80,9 +81,7 @@ func paramsFixture(t *testing.T, extra map[string]string) string {
 	t.Helper()
 
 	files := map[string]string{"lib/params.go": paramsSource, "app/params.go": paramsCaller}
-	for name, src := range extra {
-		files[name] = src
-	}
+	maps.Copy(files, extra)
 
 	return fixture(t, files)
 }

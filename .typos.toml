@@ -3,6 +3,13 @@
 # by rewriting history. Catch it in the commit message instead.
 extend-exclude = ["CHANGELOG.md", "bench/route_holdout.jsonl", "bench/records*.jsonl"]
 
+[default]
+# Abbreviated commit hashes. Every one of them is a word made of a-f, and
+# "f3a9ba6" is not a misspelling of anything.
+extend-ignore-identifiers-re = ["^[0-9a-f]{7,40}$"]
+# "[r]eleases"-style key hints: the suffix after the bracket is a word fragment.
+extend-ignore-re = ['\[[a-z]\][A-Za-z]+']
+
 # Identifiers and prefixes typos reads as misspellings: golangci-lint linter
 # names, a TUI framework, an English prefix, an Apache project surveyed in
 # the first design, an HTML character reference name (`&curren` is the
@@ -15,4 +22,6 @@ decorder = "decorder"
 importas = "importas"
 maka = "maka"
 mis = "mis"
+# "PNGs" tokenizes as "PN" + "Gs", and PN is a typo for ON.
+pn = "pn"
 truncat = "truncat"

@@ -1,6 +1,7 @@
 package refactor_test
 
 import (
+	"maps"
 	"os"
 	"path/filepath"
 	"testing"
@@ -238,9 +239,7 @@ func TestExtract_RollsBackWhenItAddsAnError(t *testing.T) {
 			t.Parallel()
 
 			extra := map[string]string{"lib/calc.go": calcSource}
-			for name, src := range tc.extra {
-				extra[name] = src
-			}
+			maps.Copy(extra, tc.extra)
 
 			root := fixture(t, extra)
 			before := contents(t, root)
