@@ -76,7 +76,7 @@ const hintGutter = "  "
 // non-vim fallback, so the floor has to be written down somewhere.
 func composerHelp() []string {
 	return []string{
-		"composer     i a I A o O insert   Esc normal   Ctrl+F fullscreen",
+		"composer     i a I A o O insert   Esc normal, Esc again leaves   Ctrl+F fullscreen",
 		"  motions    h j k l   w b e   0 $   gg G",
 		"  edits      x  d{motion}  dd  D  c{motion}  cw  C   u undo   p paste",
 		"  snippets   Tab expands a saved snippet (fullscreen, insert mode)",

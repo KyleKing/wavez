@@ -316,7 +316,7 @@ func TestComposer_FullscreenFromTranscriptAndBack(t *testing.T) {
 	assert.Contains(t, m.View().Content, "-- NORMAL --", "esc leaves insert first")
 
 	m = apply(t, m, tea.KeyPressMsg{Code: tea.KeyEscape})
-	assert.Contains(t, m.View().Content, "ledger", "esc leaves fullscreen next")
+	assert.Contains(t, m.View().Content, "▸ ledger", "esc leaves fullscreen and the composer in one press")
 }
 
 // TestComposer_SnippetTabCompletion drives Tab against a snippets file

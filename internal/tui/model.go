@@ -220,18 +220,18 @@ func (m *Model) closeScreenState() bool {
 }
 
 // popComposer is Esc's ladder inside the composer: insert mode drops to
-// normal, fullscreen returns to the inline row, and normal mode hands focus
-// back to the transcript so the screen's verbs are one key away.
+// normal, and normal mode leaves for the transcript, closing the fullscreen
+// composer on the way, so the screen's verbs are one key away.
 func (m *Model) popComposer() {
-	switch {
-	case m.thread.input.mode == modeInsert:
+	if m.thread.input.mode == modeInsert {
 		m.thread.input.leaveInsert()
-	case m.thread.fullscreen:
-		m.thread.fullscreen = false
-	default:
-		m.focus = focusTranscript
-		m.thread.input.Blur()
+
+		return
 	}
+
+	m.thread.fullscreen = false
+	m.focus = focusTranscript
+	m.thread.input.Blur()
 }
 
 // composing reports whether the fullscreen composer owns the frame.
