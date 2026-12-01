@@ -94,12 +94,13 @@ Automated by the Bump Version workflow.
 1. Land a `fix:` or `feat:` commit on `main`. Commit types commitizen does not bump (`docs:`, `build(deps):`) cut no tag and publish nothing.
 
 2. GitHub Actions will automatically:
+   - Wait for the CI workflow to pass on the pushed commit. A failed or cancelled run stops the release before any tag is cut, and goreleaser runs no tests of its own
    - Bump the version, update CHANGELOG.md, and push a `bump:` commit
    - Tag the new version
    - Run goreleaser to build binaries for Linux, macOS, Windows, and FreeBSD (amd64/arm64) and publish the release
 
    goreleaser runs inside that same workflow because a tag pushed with `GITHUB_TOKEN` does not trigger any other workflow.
-   CI runs on Linux only, so `cmd/wavez/crossbuild_test.go` builds every target `.goreleaser.yml` lists during `go test` (skipped under `-short`, and for a `CGO_ENABLED=1` build) to catch a Unix-only call before the tag is cut.
+   CI compiles for its own runner's OS alone, so `cmd/wavez/crossbuild_test.go` builds every target `.goreleaser.yml` lists during `go test` (skipped under `-short`, and for a `CGO_ENABLED=1` build) to catch a platform-specific call before the tag is cut.
 
 3. Verify the release by distinct hash, not by asset count. Every target is a separate build, so the checksums must all differ; a repeated hash means one binary was published under several names:
 

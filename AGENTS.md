@@ -60,7 +60,7 @@ report what you found.
 
 `bump_version.yml` runs on every push to `main` whose head commit is not itself a
 `bump:` commit, and a release-worthy commit (`feat`, `fix`, `perf`) lands a
-`bump: version` commit and tag within minutes of your push landing. That means
+`bump: version` commit and tag once CI passes on your push. That means
 `main@origin` moves out from under work you have not pushed yet, so `jj git push`
 regularly refuses with "references unexpectedly moved". The cycle is
 `jj git fetch` → `jj rebase -b <change> -d main@origin` → `jj workspace update-stale`

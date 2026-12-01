@@ -30,6 +30,7 @@ jobs:
     # Fix 403 error (https://github.com/softprops/action-gh-release/issues/400)
     permissions:
       contents: write
+      actions: read
     outputs:
       released: ${{ steps.bump.outputs.released }}
       version: ${{ steps.bump.outputs.version }}
@@ -38,6 +39,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+
+      # The only test gate on a release, since goreleaser runs no tests. It sits
+      # ahead of the bump so that a failure leaves no tag behind.
+      - name: Wait for CI to pass on this commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          attempt=1
+          while [ "$attempt" -le 180 ]; do
+            result=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --branch main \
+              --limit 1 --json status,conclusion --jq '.[] | "\(.status) \(.conclusion)"')
+            case "$result" in
+              "completed success") exit 0 ;;
+              completed*)
+                echo "::error::CI did not pass on $GITHUB_SHA: $result"
+                exit 1
+                ;;
+            esac
+            attempt=$((attempt + 1))
+            sleep 15
+          done
+          echo "::error::No finished CI run for $GITHUB_SHA after 45 minutes. If none exists, run 'gh workflow run ci.yml', then rerun this job."
+          exit 1
 
       - name: Bump version and generate changelog
         uses: commitizen-tools/commitizen-action@338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff # master
