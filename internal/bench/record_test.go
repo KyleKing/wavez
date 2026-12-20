@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/kyleking/aragonite/transcript"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/kyleking/wavez/internal/bench"
-	"github.com/kyleking/wavez/internal/transcript"
 )
 
 func sampleRecord(id string) bench.Record {

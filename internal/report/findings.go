@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/kyleking/wavez/internal/transcript"
+	"github.com/kyleking/aragonite/transcript"
 )
 
 // The sizes past which something is worth a person's attention. They are

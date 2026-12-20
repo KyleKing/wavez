@@ -9,20 +9,20 @@ import (
 	"testing"
 	"time"
 
+	"github.com/kyleking/aragonite/transcript"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/kyleking/wavez/internal/report"
-	"github.com/kyleking/wavez/internal/transcript"
 )
 
 var update = flag.Bool("update", false, "rewrite the golden files")
 
-// fixture is the synthetic session the transcript package tests against.
+// fixture is a synthetic session timeline.
 func fixture(t *testing.T, opts ...transcript.TimelineOption) transcript.SessionTimeline {
 	t.Helper()
 
-	tl, err := transcript.ReadTimeline(filepath.Join("..", "transcript", "testdata", "timeline.jsonl"), opts...)
+	tl, err := transcript.ReadTimeline(filepath.Join("testdata", "timeline.jsonl"), opts...)
 	require.NoError(t, err)
 
 	return tl

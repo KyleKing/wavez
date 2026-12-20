@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/kyleking/aragonite/transcript"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/kyleking/wavez/internal/bench"
-	"github.com/kyleking/wavez/internal/transcript"
 )
 
 // runs makes n records of one task and arm with the given turns, a cost and

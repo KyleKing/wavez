@@ -4,7 +4,7 @@
 package report
 
 import (
-	"github.com/kyleking/wavez/internal/transcript"
+	"github.com/kyleking/aragonite/transcript"
 )
 
 // NotRecorded stands in for a number the inputs did not hold. A page never

@@ -13,12 +13,13 @@ import (
 	"runtime"
 	"strings"
 
+	"github.com/kyleking/aragonite/transcript"
+
 	"github.com/kyleking/wavez/internal/bench"
 	"github.com/kyleking/wavez/internal/goal"
 	"github.com/kyleking/wavez/internal/hook"
 	page "github.com/kyleking/wavez/internal/report"
 	"github.com/kyleking/wavez/internal/session"
-	"github.com/kyleking/wavez/internal/transcript"
 )
 
 // reportUsage is the command line of `wavez report`.

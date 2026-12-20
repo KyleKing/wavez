@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/kyleking/wavez/internal/transcript"
+	"github.com/kyleking/aragonite/transcript"
 )
 
 // look is how one kind of step appears on the page.

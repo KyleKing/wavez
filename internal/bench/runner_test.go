@@ -50,7 +50,7 @@ func transcripts(t *testing.T) string {
 
 	root := t.TempDir()
 	write(t, filepath.Join(root, "-work-project", fixtureSession+".jsonl"),
-		read(t, filepath.Join("..", "transcript", "testdata", "session.jsonl")))
+		read(t, filepath.Join("testdata", "session.jsonl")))
 
 	return root
 }

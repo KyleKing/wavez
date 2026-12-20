@@ -14,8 +14,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kyleking/aragonite/transcript"
+
 	"github.com/kyleking/wavez/internal/hook"
-	"github.com/kyleking/wavez/internal/transcript"
 )
 
 // ContaminatedError says a baseline workspace already carries wavez, so a

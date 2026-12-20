@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/kyleking/wavez/internal/transcript"
+	"github.com/kyleking/aragonite/transcript"
 )
 
 // Record is one run of one task under one arm, as a line of the records

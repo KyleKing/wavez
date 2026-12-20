@@ -422,7 +422,7 @@ func TestBench_ReportOfNoRecords(t *testing.T) {
 func TestStats(t *testing.T) {
 	t.Parallel()
 
-	fixture := filepath.Join("..", "..", "internal", "transcript", "testdata", "session.jsonl")
+	fixture := filepath.Join("..", "..", "internal", "bench", "testdata", "session.jsonl")
 
 	out, err := runCommand(t, runStats, fixture)
 	require.NoError(t, err)

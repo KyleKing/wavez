@@ -13,8 +13,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kyleking/aragonite/transcript"
+
 	"github.com/kyleking/wavez/internal/bench"
-	"github.com/kyleking/wavez/internal/transcript"
 )
 
 // Defaults for the bench flags.
