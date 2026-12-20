@@ -72,7 +72,7 @@ flowchart LR
     SL --> Goal
     B[wavez bench] -->|claude -p in a pinned worktree| harness
     B --> Rec[(bench/records.jsonl)]
-    T[wavez stats / report] --> Tr[(Claude Code transcripts)]
+    T[wavez stats / report] --> Tr[(Claude Code transcripts, read by aragonite/transcript)]
 ```
 
 | Package | Responsibility |
@@ -89,7 +89,12 @@ flowchart LR
 | `internal/decide` | Asks a closed-set question: the caller's rules first, a small model second, the fallback when anything goes wrong |
 | `internal/route` | The one question so far: is this prompt direct work, exploration, or work to split |
 | `internal/bench` | Runs pinned tasks in throwaway worktrees under a harness, arms interleaved, and reports them side by side with a significance test |
-| `internal/transcript` | Reads a Claude Code session transcript, attributes its turns, and lays them out as a timeline |
+
+Reading Claude Code transcripts is not wavez's job. `github.com/kyleking/aragonite/transcript` finds a
+session's transcript, attributes its turns, and lays them out as a timeline, and
+[tk](https://github.com/KyleKing/taime-keeper) uses the same package for its session index. wavez
+keeps the readers its benchmark and `wavez report` need, and the per-session page and the status
+line's "what needs you" move to tk next.
 
 ## Gates
 

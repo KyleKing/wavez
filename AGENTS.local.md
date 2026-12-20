@@ -26,7 +26,7 @@ holds the traps that are not visible from the code.
 - No test calls a model or the network. The harness tests use a fake `claude`
   script, and a live run is something a person starts
 - A test that reads or writes user-level state sets
-  `t.Setenv("HOME", t.TempDir())` first, since `internal/transcript` looks
+  `t.Setenv("HOME", t.TempDir())` first, since `aragonite/transcript` looks
   for sessions under the home directory
 - `jj git push` fires no git hook, so `mise run jj:push` is what runs the
   pre-push checks. A checkout without jj uses git and runs

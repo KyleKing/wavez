@@ -257,4 +257,4 @@ task. `wavez report` does the same for one session: a timeline, where the
 turns and tokens went, and a waste list.
 
 `wavez stats <session-id | transcript.jsonl>` attributes any Claude Code session
-the same way. The rules are one table in `internal/transcript/classifier.go`.
+the same way. The rules are one table in `transcript/classifier.go` in [aragonite](https://github.com/KyleKing/aragonite).

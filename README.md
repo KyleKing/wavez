@@ -16,7 +16,9 @@ and does the parts of the work that never needed a model:
   exists, a command exits 0
 - **What needs you** comes first, at no token cost: one line at the end of a
   turn, a status line, and a page per session with a timeline, a waste list,
-  and sentences to copy into the next prompt
+  and sentences to copy into the next prompt. Session history and the PRs a
+  session touched are in [tk](https://github.com/KyleKing/taime-keeper)
+  (`tk sessions`), which owns sessions, and the page here moves there
 - **Refactors** take a name or a line range instead of text: `wavez rename`,
   `move`, and `delete` for Go declarations, `extract` for statements,
   `params` to remove or reorder parameters at every call, and `inline` for
