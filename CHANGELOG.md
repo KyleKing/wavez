@@ -1,3 +1,9 @@
+## v3.8.3 (2026-12-20)
+
+### Refactor
+
+- read Claude Code transcripts through aragonite
+
 ## v3.8.2 (2026-12-02)
 
 ### Fix
